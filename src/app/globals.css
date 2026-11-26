@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+ * Palette Zentriva Music
+ *  - noir      : fonds et contrastes
+ *  - gris      : couleur secondaire et surfaces
+ *  - bleu foncé: navigation et sections structurantes
+ *  - bordeaux  : boutons principaux et éléments d'action
+ */
+:root {
+  --zm-noir: #0a0a0c;
+  --zm-noir-doux: #111216;
+  --zm-gris-surface: #1b1c20;
+  --zm-gris-eleve: #26282d;
+  --zm-gris-bordure: #34363c;
+  --zm-gris-texte: #a7aab2;
+  --zm-texte: #f2f2f4;
+  --zm-bleu: #0f1f3d;
+  --zm-bleu-clair: #1a3260;
+  --zm-bordeaux: #7a1430;
+  --zm-bordeaux-survol: #93193b;
+  --zm-bordeaux-clair: #e0708c;
+}
+
+@theme inline {
+  --color-noir: var(--zm-noir);
+  --color-noir-doux: var(--zm-noir-doux);
+  --color-surface: var(--zm-gris-surface);
+  --color-eleve: var(--zm-gris-eleve);
+  --color-bordure: var(--zm-gris-bordure);
+  --color-attenue: var(--zm-gris-texte);
+  --color-texte: var(--zm-texte);
+  --color-bleu: var(--zm-bleu);
+  --color-bleu-clair: var(--zm-bleu-clair);
+  --color-bordeaux: var(--zm-bordeaux);
+  --color-bordeaux-survol: var(--zm-bordeaux-survol);
+  --color-bordeaux-clair: var(--zm-bordeaux-clair);
+  --font-sans: var(--font-geist-sans);
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--zm-noir);
+  color: var(--zm-texte);
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--zm-bordeaux-clair);
+  outline-offset: 2px;
+}
+
+/* Défilement horizontal sans barre visible (rangées de cartes sur mobile). */
+.defilement {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.defilement::-webkit-scrollbar {
+  display: none;
+}
+.defilement > * {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
